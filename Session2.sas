@@ -129,6 +129,14 @@ proc reg data=Galton2 plots=none;
 	model son_cm = father_cm /p clm cli alpha=0.01;
 run;
 
+/* sort the data */
+proc sort data=Galton2;
+	by father_cm;
+run;
+
+proc print data=Galton2;
+run;
+
 /* only keep relevant results of new observation by filtering the output dataset */
 proc reg data=Galton2 plots=none;
 	model son_cm = father_cm /p clm cli alpha=0.01;
