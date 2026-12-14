@@ -63,6 +63,14 @@ proc reg data=datasets.Galton plots=none;
  	model son_cm=father_cm / p clm cli;
 run;
 
+proc reg data=datasets.Galton plots=none;
+ 	model son_cm=father_cm ;
+run;
+
+proc reg data=datasets.Galton plots=none;
+ 	model son_cm=father_cm / noprint;
+run;
+
 /* save predicted values in work.Galton_predictions */
 proc reg data=datasets.Galton plots=none;
  	model son_cm=father_cm / noprint; 
